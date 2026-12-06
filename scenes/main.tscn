@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://ppxtdonql7m1"]
+
+[ext_resource type="Script" uid="uid://br8vgjfpsmhsq" path="res://scripts/img_panel.gd" id="1_o5qli"]
+
+[node name="Main" type="Control" unique_id=372961564]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=7589715]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ImgPanel" type="Panel" parent="VBoxContainer" unique_id=54249882]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("1_o5qli")
+
+[node name="ImgSelectionButton" type="Button" parent="VBoxContainer/ImgPanel" unique_id=2022714850]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.5
+offset_top = 30.0
+offset_right = 50.5
+offset_bottom = 61.0
+grow_horizontal = 2
+text = "IMG_SELECT"
+
+[node name="FileDialog" type="FileDialog" parent="VBoxContainer/ImgPanel/ImgSelectionButton" unique_id=2112561269]
+title = "IMG_SELECT"
+ok_button_text = "OPEN"
+cancel_button_text = "CANCEL"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png,*.jpg,*.jpeg;Image Files;image/png,image/jpeg")
+use_native_dialog = true
+folder_creation_enabled = false
+deleting_enabled = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ImgPanel" unique_id=1894726748]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/ImgPanel/HBoxContainer" unique_id=1364407879]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer/ImgPanel/HBoxContainer" unique_id=284890546]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=2003717900]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InfoPanel" type="Panel" parent="VBoxContainer/ScrollContainer" unique_id=954283572]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[connection signal="pressed" from="VBoxContainer/ImgPanel/ImgSelectionButton" to="VBoxContainer/ImgPanel" method="_on_img_selection_button_pressed"]
