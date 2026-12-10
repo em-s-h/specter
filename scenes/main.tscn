@@ -1,42 +1,28 @@
 [gd_scene format=3 uid="uid://ppxtdonql7m1"]
 
-[ext_resource type="Script" uid="uid://br8vgjfpsmhsq" path="res://scripts/img_panel.gd" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://br8vgjfpsmhsq" path="res://scripts/img_container.gd" id="1_o5qli"]
 
-[node name="Main" type="Control" unique_id=372961564]
-layout_mode = 3
+[node name="Main" type="PanelContainer" unique_id=1293251489]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"MainPanel"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=7589715]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ImgPanel" type="Panel" parent="VBoxContainer" unique_id=54249882]
 layout_mode = 2
-size_flags_vertical = 3
-script = ExtResource("1_o5qli")
+mouse_filter = 2
 
-[node name="ImgSelectionButton" type="Button" parent="VBoxContainer/ImgPanel" unique_id=2022714850]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -50.5
-offset_top = 30.0
-offset_right = 50.5
-offset_bottom = 61.0
-grow_horizontal = 2
+[node name="ImgSelectionButton" type="Button" parent="VBoxContainer" unique_id=2022714850]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
 text = "IMG_SELECT"
 
-[node name="FileDialog" type="FileDialog" parent="VBoxContainer/ImgPanel/ImgSelectionButton" unique_id=2112561269]
-title = "IMG_SELECT"
+[node name="FileDialog" type="FileDialog" parent="VBoxContainer/ImgSelectionButton" unique_id=2112561269]
+title = "Open a File"
 ok_button_text = "OPEN"
 cancel_button_text = "CANCEL"
 file_mode = 0
@@ -46,32 +32,48 @@ use_native_dialog = true
 folder_creation_enabled = false
 deleting_enabled = false
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ImgPanel" unique_id=1894726748]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/ImgPanel/HBoxContainer" unique_id=1364407879]
+[node name="ImgContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1005004197]
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
+size_flags_vertical = 3
+mouse_filter = 2
+theme_type_variation = &"ImagePanel"
+script = ExtResource("1_o5qli")
 
-[node name="TextureRect2" type="TextureRect" parent="VBoxContainer/ImgPanel/HBoxContainer" unique_id=284890546]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ImgContainer" unique_id=1894726748]
 layout_mode = 2
-size_flags_horizontal = 6
+mouse_filter = 2
+
+[node name="InputImage" type="TextureRect" parent="VBoxContainer/ImgContainer/HBoxContainer" unique_id=1364407879]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartProcessing" type="Button" parent="VBoxContainer/ImgContainer/HBoxContainer" unique_id=1655893724]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 4
+text = "PROCESS"
+
+[node name="SpectrumImage" type="TextureRect" parent="VBoxContainer/ImgContainer/HBoxContainer" unique_id=284890546]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=2003717900]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 
-[node name="InfoPanel" type="Panel" parent="VBoxContainer/ScrollContainer" unique_id=954283572]
+[node name="InfoPanel" type="PanelContainer" parent="VBoxContainer/ScrollContainer" unique_id=2114028521]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 2
 
-[connection signal="pressed" from="VBoxContainer/ImgPanel/ImgSelectionButton" to="VBoxContainer/ImgPanel" method="_on_img_selection_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/ImgSelectionButton" to="VBoxContainer/ImgContainer" method="_on_img_selection_button_pressed"]
+[connection signal="file_selected" from="VBoxContainer/ImgSelectionButton/FileDialog" to="VBoxContainer/ImgContainer" method="_on_file_dialog_file_selected"]
+[connection signal="pressed" from="VBoxContainer/ImgContainer/HBoxContainer/StartProcessing" to="VBoxContainer/ImgContainer" method="_on_start_processing_pressed"]

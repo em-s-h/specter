@@ -1,0 +1,37 @@
+[gd_resource type="Theme" format=3 uid="uid://14ncr6rvfpwb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fnbjc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sugp2"]
+content_margin_left = 25.0
+content_margin_top = 20.0
+content_margin_right = 25.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+content_margin_top = 30.0
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0y775"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[resource]
+Button/styles/normal = SubResource("StyleBoxFlat_fnbjc")
+ImagePanel/base_type = &"PanelContainer"
+ImagePanel/styles/panel = SubResource("StyleBoxEmpty_sugp2")
+MainPanel/base_type = &"PanelContainer"
+MainPanel/styles/panel = SubResource("StyleBoxFlat_sugp2")
+Panel/styles/panel = SubResource("StyleBoxFlat_0y775")
