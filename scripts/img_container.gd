@@ -1,4 +1,21 @@
+class_name ImageContainer
 extends PanelContainer
+
+const KEY_WIDTH                 : StringName = "width"
+const KEY_HEIGHT                : StringName = "height"
+const KEY_FORMAT                : StringName = "format"
+const KEY_TOTAL_COLOR_QUANTITY  : StringName = "total_color_quantity"
+const KEY_UNIQUE_COLOR_QUANTITY : StringName = "unique_color_quantity"
+const KEY_TOP_1_COLOR           : StringName = "top_1_color"
+const KEY_TOP_2_COLOR           : StringName = "top_2_color"
+const KEY_TOP_3_COLOR           : StringName = "top_3_color"
+const KEY_BOTTOM_1_COLOR        : StringName = "bottom_1_color"
+const KEY_BOTTOM_2_COLOR        : StringName = "bottom_2_color"
+const KEY_BOTTOM_3_COLOR        : StringName = "bottom_3_color"
+const KEY_MEDIAN_COLOR          : StringName = "median_color"
+const KEY_MEAN_COLOR            : StringName = "mean_color"
+const KEY_UNIQUE_MEAN_COLOR     : StringName = "unique_mean_color"
+
 
 signal image_process_finished(img_info: Dictionary[StringName, String])
 
@@ -24,9 +41,9 @@ func process_image():
     var wid = input_image.get_width()
     var hei = input_image.get_height()
 
-    image_info["width"]  = str(wid)
-    image_info["height"] = str(hei)
-    image_info["format"] = str(input_image.get_format())
+    image_info[KEY_WIDTH]  = str(wid)
+    image_info[KEY_HEIGHT] = str(hei)
+    image_info[KEY_FORMAT] = str(input_image.get_format())
 
     # Could use roundi()
     prints("Getting colors")
@@ -39,7 +56,7 @@ func process_image():
     display_output_image()
 
     var color_count = colors_vector.size()
-    image_info["total_color_quantity"] = str(color_count)
+    image_info[KEY_TOTAL_COLOR_QUANTITY] = str(color_count)
 
     var color_dict: Dictionary[Color, int]
     var t_r: int = 0
@@ -56,17 +73,17 @@ func process_image():
             continue
         color_dict[c] = 1
 
-    image_info["unique_color_quantity"] = str(color_dict.keys().size())
+    image_info[KEY_UNIQUE_COLOR_QUANTITY] = str(color_dict.keys().size())
 
     var quantities = color_dict.values()
     quantities.sort()
-    image_info["top_color_1"] = str(color_dict.find_key(quantities[-1]).to_html())
-    image_info["top_color_2"] = str(color_dict.find_key(quantities[-2]).to_html())
-    image_info["top_color_3"] = str(color_dict.find_key(quantities[-3]).to_html())
+    image_info[KEY_TOP_1_COLOR] = str(color_dict.find_key(quantities[-1]).to_html())
+    image_info[KEY_TOP_2_COLOR] = str(color_dict.find_key(quantities[-2]).to_html())
+    image_info[KEY_TOP_3_COLOR] = str(color_dict.find_key(quantities[-3]).to_html())
 
-    image_info["bottom_color_1"] = str(color_dict.find_key(quantities[0]).to_html())
-    image_info["bottom_color_2"] = str(color_dict.find_key(quantities[1]).to_html())
-    image_info["bottom_color_3"] = str(color_dict.find_key(quantities[2]).to_html())
+    image_info[KEY_BOTTOM_1_COLOR] = str(color_dict.find_key(quantities[0]).to_html())
+    image_info[KEY_BOTTOM_2_COLOR] = str(color_dict.find_key(quantities[1]).to_html())
+    image_info[KEY_BOTTOM_3_COLOR] = str(color_dict.find_key(quantities[2]).to_html())
 
     var median_color: Color
     if color_count % 2 == 0:
@@ -76,14 +93,15 @@ func process_image():
     else:
         median_color = colors_vector[(color_count - 1) / 2]
 
-    image_info["median_color"] = str(median_color.to_html())
-    image_info["mean_color"] = str(Color8(t_r/color_count, t_g/color_count, t_b/color_count).to_html())
+    image_info[KEY_MEDIAN_COLOR] = str(median_color.to_html())
+    image_info[KEY_MEAN_COLOR] = str(Color8(t_r/color_count, t_g/color_count, t_b/color_count).to_html())
 
-    var t_c: Color
+    var t_c: Color = Color.BLACK
     for c in color_dict:
         t_c += c
 
-    image_info["unique_mean_color"] = str(Color(t_c/color_dict.keys().size()).to_html())
+    image_info[KEY_UNIQUE_MEAN_COLOR] = str(Color(t_c/color_dict.keys().size()).to_html())
+    image_process_finished.emit(image_info)
 
 
 func display_output_image():

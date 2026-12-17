@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b36cae5wy6aju"]
+
+[ext_resource type="Script" uid="uid://djkx2x7pef41t" path="res://scripts/text_info.gd" id="1_pmr5o"]
+
+[node name="TextInfo" type="HBoxContainer" unique_id=563559547]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_pmr5o")
+
+[node name="InfoName" type="Label" parent="." unique_id=422242010]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="InfoContent" type="Label" parent="." unique_id=398667963]
+layout_mode = 2
+size_flags_horizontal = 10
