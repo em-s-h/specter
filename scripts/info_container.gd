@@ -3,6 +3,7 @@ extends HBoxContainer
 
 const TOP_3_LABEL: String = "top_3_colors"
 const BOTTOM_3_LABEL: String = "bottom_3_colors"
+const MEDIAN_MEAN_LABEL: String = "median_mean"
 
 @export var TextInfoScene: PackedScene
 @export var ColorPanelScene: PackedScene
@@ -40,6 +41,12 @@ func _on_img_container_image_process_finished(img_info: Dictionary[StringName, S
     col_ar.append(Color.html(img_info[ImageContainer.KEY_BOTTOM_3_COLOR]))
     add_color_rects(BOTTOM_3_LABEL, col_ar)
 
+    col_ar.clear()
+    col_ar.append(Color.html(img_info[ImageContainer.KEY_MEDIAN_COLOR]))
+    col_ar.append(Color.html(img_info[ImageContainer.KEY_MEAN_COLOR]))
+    col_ar.append(Color.html(img_info[ImageContainer.KEY_UNIQUE_MEAN_COLOR]))
+    add_color_rects(MEDIAN_MEAN_LABEL, col_ar)
+
     for k: StringName in img_info.keys():
         if k.ends_with("_color"):
             continue
@@ -47,4 +54,8 @@ func _on_img_container_image_process_finished(img_info: Dictionary[StringName, S
         var val: String = img_info[k]
         add_text_info(k, val)
 
-    get_parent().show()
+    show()
+
+
+func _on_file_dialog_file_selected(_path: String) -> void:
+    hide()

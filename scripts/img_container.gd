@@ -21,7 +21,7 @@ signal image_process_finished(img_info: Dictionary[StringName, String])
 
 @onready var input_texture = $HBoxContainer/InputImage
 @onready var output_texture = $HBoxContainer/SpectrumImage
-@onready var start_processing_button = $HBoxContainer/StartProcessing
+var start_processing_button: Button
 var img_select_button: Button
 var file_dialog: FileDialog
 
@@ -33,8 +33,9 @@ var image_info: Dictionary[StringName, String]
 
 func _ready() -> void:
     var root = get_tree().root
-    img_select_button = root.get_node("Main/VBoxContainer/ImgSelectionButton")
-    file_dialog = root.get_node("Main/VBoxContainer/ImgSelectionButton/FileDialog")
+    img_select_button = root.get_node("Main/ScrollContainer/VBoxContainer/ImgSelectionButton")
+    start_processing_button = root.get_node("Main/ScrollContainer/VBoxContainer/StartProcessing")
+    file_dialog = root.get_node("Main/ScrollContainer/VBoxContainer/ImgSelectionButton/FileDialog")
 
 
 func process_image():
@@ -128,6 +129,7 @@ func _on_file_dialog_file_selected(path: String) -> void:
     input_image = Image.load_from_file(path)
 
     var texture = ImageTexture.create_from_image(input_image)
+    output_texture.texture = null
     input_texture.texture = texture
     img_select_button.disabled = false
     start_processing_button.disabled = false

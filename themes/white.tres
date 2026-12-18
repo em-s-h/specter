@@ -7,13 +7,32 @@ content_margin_right = 4.0
 content_margin_bottom = 4.0
 bg_color = Color(0.1, 0.1, 0.1, 0.6)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oap0d"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2509804, 0, 0.2509804, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sugp2"]
 content_margin_left = 25.0
 content_margin_top = 20.0
 content_margin_right = 25.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
-content_margin_top = 30.0
+content_margin_left = 15.0
+content_margin_top = 40.0
+content_margin_right = 15.0
+content_margin_bottom = 30.0
 bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0y775"]
@@ -28,10 +47,32 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_46ail"]
+content_margin_left = 20.0
+content_margin_top = 15.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2509804, 0, 0.2509804, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [resource]
 Button/styles/normal = SubResource("StyleBoxFlat_fnbjc")
+ColorContainer/base_type = &"PanelContainer"
+ColorContainer/styles/panel = SubResource("StyleBoxFlat_oap0d")
 ImagePanel/base_type = &"PanelContainer"
 ImagePanel/styles/panel = SubResource("StyleBoxEmpty_sugp2")
+Label/colors/font_color = Color(0, 0, 0, 1)
+Label/colors/font_outline_color = Color(1, 1, 1, 1)
 MainPanel/base_type = &"PanelContainer"
 MainPanel/styles/panel = SubResource("StyleBoxFlat_sugp2")
 Panel/styles/panel = SubResource("StyleBoxFlat_0y775")
+TextContainer/base_type = &"PanelContainer"
+TextContainer/styles/panel = SubResource("StyleBoxFlat_46ail")
