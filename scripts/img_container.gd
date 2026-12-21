@@ -33,9 +33,9 @@ var image_info: Dictionary[StringName, String]
 
 func _ready() -> void:
     var root = get_tree().root
-    img_select_button = root.get_node("Main/ScrollContainer/VBoxContainer/ImgSelectionButton")
-    start_processing_button = root.get_node("Main/ScrollContainer/VBoxContainer/StartProcessing")
-    file_dialog = root.get_node("Main/ScrollContainer/VBoxContainer/ImgSelectionButton/FileDialog")
+    img_select_button = root.get_node("Main/ScrollContainer/VBoxContainer/HBoxContainer/ImgSelectionButton")
+    start_processing_button = root.get_node("Main/ScrollContainer/VBoxContainer/HBoxContainer/StartProcessing")
+    file_dialog = img_select_button.get_node("FileDialog")
 
 
 func process_image():
@@ -133,12 +133,14 @@ func _on_file_dialog_file_selected(path: String) -> void:
     input_texture.texture = texture
     img_select_button.disabled = false
     start_processing_button.disabled = false
-    start_processing_button.show()
+
+
+func _on_file_dialog_canceled() -> void:
+    img_select_button.disabled = false
 
 
 func _on_start_processing_pressed() -> void:
     start_processing_button.disabled = true
-    start_processing_button.hide()
     process_image()
 
 

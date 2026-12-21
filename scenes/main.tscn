@@ -26,25 +26,8 @@ size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/separation = 30
 
-[node name="ImgSelectionButton" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=2022714850]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-text = "IMG_SELECT"
-
-[node name="FileDialog" type="FileDialog" parent="ScrollContainer/VBoxContainer/ImgSelectionButton" unique_id=2112561269]
-title = "Open a File"
-ok_button_text = "OPEN"
-cancel_button_text = "CANCEL"
-file_mode = 0
-access = 2
-filters = PackedStringArray("*.png,*.jpg,*.jpeg;Image Files;image/png,image/jpeg")
-use_native_dialog = true
-folder_creation_enabled = false
-deleting_enabled = false
-
 [node name="ImgContainer" type="PanelContainer" parent="ScrollContainer/VBoxContainer" unique_id=1005004197]
-custom_minimum_size = Vector2(0, 450)
+custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
@@ -69,19 +52,43 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StartProcessing" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1655893724]
-visible = false
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=694187559]
+custom_minimum_size = Vector2(10, 15)
 layout_mode = 2
-size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/separation = 50
+
+[node name="ImgSelectionButton" type="Button" parent="ScrollContainer/VBoxContainer/HBoxContainer" unique_id=2022714850]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+text = "IMG_SELECT"
+
+[node name="FileDialog" type="FileDialog" parent="ScrollContainer/VBoxContainer/HBoxContainer/ImgSelectionButton" unique_id=2112561269]
+title = "Open a File"
+ok_button_text = "OPEN"
+cancel_button_text = "CANCEL"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png,*.jpg,*.jpeg;Image Files;image/png,image/jpeg")
+use_native_dialog = true
+folder_creation_enabled = false
+deleting_enabled = false
+
+[node name="StartProcessing" type="Button" parent="ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1655893724]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
+disabled = true
 text = "PROCESS"
 
 [node name="InfoContainer" type="HBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=661405515]
 visible = false
-custom_minimum_size = Vector2(0, 450)
+custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_constants/separation = 25
 script = ExtResource("2_0wfyh")
 TextInfoScene = ExtResource("3_sugp2")
 ColorPanelScene = ExtResource("4_jyhfs")
@@ -97,9 +104,15 @@ layout_mode = 2
 [node name="ColorContainer" type="VBoxContainer" parent="ScrollContainer/VBoxContainer/InfoContainer" unique_id=1185252593]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 25
 
-[connection signal="pressed" from="ScrollContainer/VBoxContainer/ImgSelectionButton" to="ScrollContainer/VBoxContainer/ImgContainer" method="_on_img_selection_button_pressed"]
-[connection signal="file_selected" from="ScrollContainer/VBoxContainer/ImgSelectionButton/FileDialog" to="ScrollContainer/VBoxContainer/ImgContainer" method="_on_file_dialog_file_selected"]
-[connection signal="file_selected" from="ScrollContainer/VBoxContainer/ImgSelectionButton/FileDialog" to="ScrollContainer/VBoxContainer/InfoContainer" method="_on_file_dialog_file_selected"]
+[node name="Padding" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=876864731]
+custom_maximum_size = Vector2(-1, 5)
+layout_mode = 2
+
 [connection signal="image_process_finished" from="ScrollContainer/VBoxContainer/ImgContainer" to="ScrollContainer/VBoxContainer/InfoContainer" method="_on_img_container_image_process_finished"]
-[connection signal="pressed" from="ScrollContainer/VBoxContainer/StartProcessing" to="ScrollContainer/VBoxContainer/ImgContainer" method="_on_start_processing_pressed"]
+[connection signal="pressed" from="ScrollContainer/VBoxContainer/HBoxContainer/ImgSelectionButton" to="ScrollContainer/VBoxContainer/ImgContainer" method="_on_img_selection_button_pressed"]
+[connection signal="canceled" from="ScrollContainer/VBoxContainer/HBoxContainer/ImgSelectionButton/FileDialog" to="ScrollContainer/VBoxContainer/ImgContainer" method="_on_file_dialog_canceled"]
+[connection signal="file_selected" from="ScrollContainer/VBoxContainer/HBoxContainer/ImgSelectionButton/FileDialog" to="ScrollContainer/VBoxContainer/ImgContainer" method="_on_file_dialog_file_selected"]
+[connection signal="file_selected" from="ScrollContainer/VBoxContainer/HBoxContainer/ImgSelectionButton/FileDialog" to="ScrollContainer/VBoxContainer/InfoContainer" method="_on_file_dialog_file_selected"]
+[connection signal="pressed" from="ScrollContainer/VBoxContainer/HBoxContainer/StartProcessing" to="ScrollContainer/VBoxContainer/ImgContainer" method="_on_start_processing_pressed"]
