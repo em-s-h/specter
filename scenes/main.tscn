@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://doshmcnoswmp5" path="res://scripts/info_container.gd" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://b36cae5wy6aju" path="res://scenes/text_info.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://d1wu1sl81yde5" path="res://scenes/color_panel.tscn" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://da4he7qoeucoh" path="res://icons/settings.svg" id="6_tefeu"]
 
 [node name="Main" type="PanelContainer" unique_id=1293251489]
 anchors_preset = 15
@@ -84,7 +85,7 @@ text = "PROCESS"
 
 [node name="InfoContainer" type="HBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=661405515]
 visible = false
-custom_minimum_size = Vector2(0, 300)
+custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -109,6 +110,16 @@ theme_override_constants/separation = 25
 [node name="Padding" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=876864731]
 custom_maximum_size = Vector2(-1, 5)
 layout_mode = 2
+
+[node name="SettingsButton" type="Button" parent="." unique_id=1315655379]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+icon = ExtResource("6_tefeu")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
 [connection signal="image_process_finished" from="ScrollContainer/VBoxContainer/ImgContainer" to="ScrollContainer/VBoxContainer/InfoContainer" method="_on_img_container_image_process_finished"]
 [connection signal="pressed" from="ScrollContainer/VBoxContainer/HBoxContainer/ImgSelectionButton" to="ScrollContainer/VBoxContainer/ImgContainer" method="_on_img_selection_button_pressed"]
