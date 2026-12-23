@@ -22,7 +22,7 @@ func _ready():
         color_rect.mouse_exited.connect(reset_tooltip.bind(color_rect))
 
 
-func copy_to_clipboard(rect: ColorRect, ev: InputEvent):
+func copy_to_clipboard(ev: InputEvent, rect: ColorRect):
     if not (ev is InputEventMouseButton):
         return
 

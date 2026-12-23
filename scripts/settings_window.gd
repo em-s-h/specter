@@ -27,8 +27,8 @@ enum Language {
 }
 
 enum SortOrder {
-    ASCENDING,
     DESCENDING,
+    ASCENDING,
 }
 
 enum SortOption {
@@ -95,11 +95,11 @@ func default_settings():
 
 
 func apply_settings_to_ui():
-    round_values_toggle.button_pressed = settings.get_value("Config", KEY_ROUND_VALUES)
-    sort_order_options.select(settings.get_value("Config", KEY_SORT_ORDER) as int)
-    color_sorting_options.select(settings.get_value("Config", KEY_SORT_OPTION) as int)
-    language_options.select(settings.get_value("Config", KEY_LANGUAGE) as int)
-    theme_options.select(settings.get_value("Config", KEY_THEME) as int)
+    round_values_toggle.button_pressed  = settings.get_value("Config", KEY_ROUND_VALUES)
+    sort_order_options.selected         = settings.get_value("Config", KEY_SORT_ORDER) as int
+    color_sorting_options.selected      = settings.get_value("Config", KEY_SORT_OPTION) as int
+    language_options.selected           = settings.get_value("Config", KEY_LANGUAGE) as int
+    theme_options.selected              = settings.get_value("Config", KEY_THEME) as int
 
 
 

@@ -6,6 +6,7 @@ const KEY_HEIGHT                : StringName = "height"
 const KEY_FORMAT                : StringName = "format"
 const KEY_TOTAL_COLOR_QUANTITY  : StringName = "total_color_quantity"
 const KEY_UNIQUE_COLOR_QUANTITY : StringName = "unique_color_quantity"
+const KEY_UNIQUE_TO_TOTAL_PCT   : StringName = "unique_color_percentage"
 const KEY_TOP_1_COLOR           : StringName = "top_1_color"
 const KEY_TOP_2_COLOR           : StringName = "top_2_color"
 const KEY_TOP_3_COLOR           : StringName = "top_3_color"
@@ -25,9 +26,9 @@ var start_processing_button: Button
 var img_select_button: Button
 var file_dialog: FileDialog
 
-var input_image: Image
+var input_image: Image = null
 var colors_vector: Array[Color]
-var output_image: Image
+var output_image: Image = null
 var image_info: Dictionary[StringName, String]
 
 var settings: ConfigFile
@@ -41,6 +42,8 @@ func _ready() -> void:
 
 
 func process_image():
+    colors_vector.clear()
+
     var wid = input_image.get_width()
     var hei = input_image.get_height()
 
@@ -48,11 +51,18 @@ func process_image():
     image_info[KEY_HEIGHT] = str(hei)
     image_info[KEY_FORMAT] = str(input_image.get_format())
 
-    # Could use roundi()
     prints("Getting colors")
+    if settings.get_value("Config", SettingsWindow.KEY_ROUND_VALUES):
+        prints("Also rounding values")
+
     for y in hei:
         for x in wid:
-            colors_vector.append(input_image.get_pixel(x, y))
+            var c: Color = input_image.get_pixel(x, y)
+            if settings.get_value("Config", SettingsWindow.KEY_ROUND_VALUES):
+                c.r8 = snappedi(c.r8, 5)
+                c.g8 = snappedi(c.g8, 5)
+                c.b8 = snappedi(c.b8, 5)
+            colors_vector.append(c)
 
     prints("Sorting colors", Time.get_time_string_from_system())
     colors_vector.sort_custom(sort_desc)
@@ -76,7 +86,10 @@ func process_image():
             continue
         color_dict[c] = 1
 
-    image_info[KEY_UNIQUE_COLOR_QUANTITY] = str(color_dict.keys().size())
+    var unique_count = color_dict.keys().size()
+    var ratio = (unique_count*100) / color_count
+    image_info[KEY_UNIQUE_COLOR_QUANTITY] = str(unique_count)
+    image_info[KEY_UNIQUE_TO_TOTAL_PCT] = str(ratio, "%")
 
     var quantities = color_dict.values()
     quantities.sort()
@@ -112,12 +125,16 @@ func display_output_image():
     var wid = input_image.get_width()
     var hei = input_image.get_height()
     output_image = Image.create_empty(wid, hei, false, input_image.get_format())
+
     for y in hei as int:
         for x in wid as int:
             output_image.set_pixel(x, y, colors_vector.get((wid * y) + x))
 
     var txtr = ImageTexture.create_from_image(output_image)
     output_texture.texture = txtr
+
+    var order = settings.get_value("Config", SettingsWindow.KEY_SORT_ORDER)
+    output_texture.flip_v = bool(order)
 
 
 
@@ -143,8 +160,22 @@ func _on_file_dialog_canceled() -> void:
 
 func _on_start_processing_pressed() -> void:
     start_processing_button.disabled = true
+    start_processing_button.text = "PROCESS"
     process_image()
 
 
 func sort_desc(a: Color, b: Color):
     return a.get_luminance() > b.get_luminance()
+
+
+func _on_settings_window_settings_changed(setting: StringName, new_value: Variant) -> void:
+    if output_image == null:
+        return
+
+    match setting:
+        SettingsWindow.KEY_ROUND_VALUES:
+            start_processing_button.disabled = false
+            start_processing_button.text = "REPROCESS"
+
+        SettingsWindow.KEY_SORT_ORDER:
+            output_texture.flip_v = bool(new_value)

@@ -28,6 +28,12 @@ func add_color_rects(panel_label: String, colors: Array[Color]):
 
 
 func _on_img_container_image_process_finished(img_info: Dictionary[StringName, String]) -> void:
+    for c in text_container.get_children():
+        c.queue_free()
+
+    for c in color_container.get_children():
+        c.queue_free()
+
     var col_ar: Array[Color]
 
     col_ar.append(Color.html(img_info[ImageContainer.KEY_TOP_1_COLOR]))
