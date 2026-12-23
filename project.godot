@@ -11,8 +11,10 @@ config_version=5
 [application]
 
 config/name="specter"
+config/description="Image color spectrum viewer."
 run/main_scene="uid://ppxtdonql7m1"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/show_image=false
 config/icon="res://icon.svg"
 
 [debug]
@@ -23,6 +25,8 @@ gdscript/warnings/integer_division=0
 
 window/size/viewport_width=960
 window/size/viewport_height=540
+window/energy_saving/keep_screen_on=false
+window/subwindows/embed_subwindows=false
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

@@ -30,6 +30,8 @@ var colors_vector: Array[Color]
 var output_image: Image
 var image_info: Dictionary[StringName, String]
 
+var settings: ConfigFile
+
 
 func _ready() -> void:
     var root = get_tree().root

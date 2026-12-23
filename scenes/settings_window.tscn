@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://dfa4i565upxb3"]
+
+[ext_resource type="Script" uid="uid://bdotmadrpaivq" path="res://scripts/settings_window.gd" id="1_rtnku"]
+
+[node name="SettingsWindow" type="Window" unique_id=1060105899]
+oversampling_override = 1.0
+title = "SETTINGS"
+size = Vector2i(450, 310)
+script = ExtResource("1_rtnku")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=626999016]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"SettingsPanel"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1125835576]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1094450804]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="Label1" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1092790888]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 6
+text = "ROUND_COLORS"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=361376055]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 6
+text = "SORT_ORDER"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1622379370]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 6
+text = "SORT_COLORS_BY"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=933785634]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 6
+text = "LANGUAGE"
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=409027366]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 6
+text = "THEME"
+horizontal_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1158257324]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RoundColorValues" type="CheckButton" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1668742305]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 6
+flat = true
+
+[node name="SortingOrderOptions" type="OptionButton" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=859281473]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 6
+
+[node name="SortingOptions" type="OptionButton" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1396723209]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 6
+
+[node name="LanguageOptions" type="OptionButton" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=117619006]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 6
+
+[node name="ThemeOptions" type="OptionButton" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=2060563093]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 6
+
+[connection signal="toggled" from="PanelContainer/HBoxContainer/VBoxContainer2/RoundColorValues" to="." method="_on_round_color_values_toggled"]
+[connection signal="item_selected" from="PanelContainer/HBoxContainer/VBoxContainer2/SortingOrderOptions" to="." method="_on_sorting_order_options_item_selected"]
+[connection signal="item_selected" from="PanelContainer/HBoxContainer/VBoxContainer2/SortingOptions" to="." method="_on_sorting_options_item_selected"]
+[connection signal="item_selected" from="PanelContainer/HBoxContainer/VBoxContainer2/LanguageOptions" to="." method="_on_language_options_item_selected"]
+[connection signal="item_selected" from="PanelContainer/HBoxContainer/VBoxContainer2/ThemeOptions" to="." method="_on_theme_options_item_selected"]
