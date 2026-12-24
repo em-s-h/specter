@@ -3,7 +3,7 @@ extends PanelContainer
 
 const KEY_WIDTH                 : StringName = "width"
 const KEY_HEIGHT                : StringName = "height"
-const KEY_FORMAT                : StringName = "format"
+# const KEY_FORMAT                : StringName = "format"
 const KEY_TOTAL_COLOR_QUANTITY  : StringName = "total_color_quantity"
 const KEY_UNIQUE_COLOR_QUANTITY : StringName = "unique_color_quantity"
 const KEY_UNIQUE_TO_TOTAL_PCT   : StringName = "unique_color_percentage"
@@ -49,11 +49,10 @@ func process_image():
 
     image_info[KEY_WIDTH]  = str(wid)
     image_info[KEY_HEIGHT] = str(hei)
-    image_info[KEY_FORMAT] = str(input_image.get_format())
 
-    prints("Getting colors")
-    if settings.get_value("Config", SettingsWindow.KEY_ROUND_VALUES):
-        prints("Also rounding values")
+    # prints("Getting colors")
+    # if settings.get_value("Config", SettingsWindow.KEY_ROUND_VALUES):
+    #     prints("Also rounding values")
 
     for y in hei:
         for x in wid:
@@ -64,7 +63,7 @@ func process_image():
                 c.b8 = snappedi(c.b8, 5)
             colors_vector.append(c)
 
-    prints("Sorting colors", Time.get_time_string_from_system())
+    # prints("Sorting colors", Time.get_time_string_from_system())
     colors_vector.sort_custom(sort_desc)
     display_output_image()
 
@@ -121,7 +120,7 @@ func process_image():
 
 
 func display_output_image():
-    prints("Placing sorted colors", Time.get_time_string_from_system())
+    # prints("Placing sorted colors", Time.get_time_string_from_system())
     var wid = input_image.get_width()
     var hei = input_image.get_height()
     output_image = Image.create_empty(wid, hei, false, input_image.get_format())

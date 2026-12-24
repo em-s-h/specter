@@ -22,6 +22,9 @@ script = ExtResource("2_tipki")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=65969843]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.975, 0.975)
+offset_transform_visual_only = false
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=7589715]
 layout_mode = 2
@@ -62,6 +65,11 @@ layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 50
 
+[node name="Padding" type="Label" parent="ScrollContainer/VBoxContainer/HBoxContainer" unique_id=465846458]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+size_flags_horizontal = 0
+
 [node name="ImgSelectionButton" type="Button" parent="ScrollContainer/VBoxContainer/HBoxContainer" unique_id=2022714850]
 layout_mode = 2
 size_flags_horizontal = 10
@@ -93,7 +101,6 @@ size_flags_horizontal = 8
 size_flags_vertical = 4
 icon = ExtResource("6_tefeu")
 flat = true
-icon_alignment = 1
 expand_icon = true
 
 [node name="InfoContainer" type="HBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=661405515]
@@ -121,7 +128,7 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 25
 
 [node name="Padding" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=876864731]
-custom_maximum_size = Vector2(-1, 5)
+custom_maximum_size = Vector2(-1, 1)
 layout_mode = 2
 
 [node name="SettingsWindow" parent="." unique_id=1060105899 instance=ExtResource("7_o6xl0")]
