@@ -6,6 +6,7 @@
 oversampling_override = 1.0
 title = "SETTINGS"
 size = Vector2i(450, 310)
+always_on_top = true
 script = ExtResource("1_rtnku")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=626999016]

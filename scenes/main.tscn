@@ -94,6 +94,13 @@ size_flags_vertical = 4
 disabled = true
 text = "PROCESS"
 
+[node name="ReSort" type="Button" parent="ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1006083222]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "SORT_AGAIN"
+
 [node name="SettingsButton" type="Button" parent="ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1315655379]
 custom_minimum_size = Vector2(45, 45)
 layout_mode = 2
@@ -128,7 +135,7 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 25
 
 [node name="Padding" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=876864731]
-custom_maximum_size = Vector2(-1, 1)
+custom_maximum_size = Vector2(-1, 2)
 layout_mode = 2
 
 [node name="SettingsWindow" parent="." unique_id=1060105899 instance=ExtResource("7_o6xl0")]
@@ -140,5 +147,6 @@ visible = false
 [connection signal="file_selected" from="ScrollContainer/VBoxContainer/HBoxContainer/ImgSelectionButton/FileDialog" to="ScrollContainer/VBoxContainer/ImgContainer" method="_on_file_dialog_file_selected"]
 [connection signal="file_selected" from="ScrollContainer/VBoxContainer/HBoxContainer/ImgSelectionButton/FileDialog" to="ScrollContainer/VBoxContainer/InfoContainer" method="_on_file_dialog_file_selected"]
 [connection signal="pressed" from="ScrollContainer/VBoxContainer/HBoxContainer/StartProcessing" to="ScrollContainer/VBoxContainer/ImgContainer" method="_on_start_processing_pressed"]
+[connection signal="pressed" from="ScrollContainer/VBoxContainer/HBoxContainer/ReSort" to="ScrollContainer/VBoxContainer/ImgContainer" method="_on_re_sort_pressed"]
 [connection signal="pressed" from="ScrollContainer/VBoxContainer/HBoxContainer/SettingsButton" to="SettingsWindow" method="_on_settings_button_pressed"]
 [connection signal="settings_changed" from="SettingsWindow" to="ScrollContainer/VBoxContainer/ImgContainer" method="_on_settings_window_settings_changed"]

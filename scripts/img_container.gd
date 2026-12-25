@@ -22,6 +22,7 @@ signal image_process_finished(img_info: Dictionary[StringName, String])
 
 @onready var input_texture = $HBoxContainer/InputImage
 @onready var output_texture = $HBoxContainer/SpectrumImage
+var re_sort_button: Button
 var start_processing_button: Button
 var img_select_button: Button
 var file_dialog: FileDialog
@@ -38,6 +39,7 @@ func _ready() -> void:
     var root = get_tree().root
     img_select_button = root.get_node("Main/ScrollContainer/VBoxContainer/HBoxContainer/ImgSelectionButton")
     start_processing_button = root.get_node("Main/ScrollContainer/VBoxContainer/HBoxContainer/StartProcessing")
+    re_sort_button = root.get_node("Main/ScrollContainer/VBoxContainer/HBoxContainer/ReSort")
     file_dialog = img_select_button.get_node("FileDialog")
 
 
@@ -47,29 +49,23 @@ func process_image():
     var wid = input_image.get_width()
     var hei = input_image.get_height()
 
-    image_info[KEY_WIDTH]  = str(wid)
-    image_info[KEY_HEIGHT] = str(hei)
-
-    # prints("Getting colors")
-    # if settings.get_value("Config", SettingsWindow.KEY_ROUND_VALUES):
-    #     prints("Also rounding values")
-
+    #
+    # GET COLORS
     for y in hei:
         for x in wid:
             var c: Color = input_image.get_pixel(x, y)
-            if settings.get_value("Config", SettingsWindow.KEY_ROUND_VALUES):
+            if settings.get_value(SettingsWindow.KEY_SECTION, SettingsWindow.KEY_ROUND_VALUES):
                 c.r8 = snappedi(c.r8, 5)
                 c.g8 = snappedi(c.g8, 5)
                 c.b8 = snappedi(c.b8, 5)
             colors_vector.append(c)
 
-    # prints("Sorting colors", Time.get_time_string_from_system())
-    colors_vector.sort_custom(sort_desc)
+    sort_colors()
     display_output_image()
 
+    #
+    # GET DATA
     var color_count = colors_vector.size()
-    image_info[KEY_TOTAL_COLOR_QUANTITY] = str(color_count)
-
     var color_dict: Dictionary[Color, int]
     var t_r: int = 0
     var t_g: int = 0
@@ -87,18 +83,9 @@ func process_image():
 
     var unique_count = color_dict.keys().size()
     var ratio = (unique_count*100) / color_count
-    image_info[KEY_UNIQUE_COLOR_QUANTITY] = str(unique_count)
-    image_info[KEY_UNIQUE_TO_TOTAL_PCT] = str(ratio, "%")
 
     var quantities = color_dict.values()
     quantities.sort()
-    image_info[KEY_TOP_1_COLOR] = str(color_dict.find_key(quantities[-1]).to_html())
-    image_info[KEY_TOP_2_COLOR] = str(color_dict.find_key(quantities[-2]).to_html())
-    image_info[KEY_TOP_3_COLOR] = str(color_dict.find_key(quantities[-3]).to_html())
-
-    image_info[KEY_BOTTOM_1_COLOR] = str(color_dict.find_key(quantities[0]).to_html())
-    image_info[KEY_BOTTOM_2_COLOR] = str(color_dict.find_key(quantities[1]).to_html())
-    image_info[KEY_BOTTOM_3_COLOR] = str(color_dict.find_key(quantities[2]).to_html())
 
     var median_color: Color
     if color_count % 2 == 0:
@@ -108,15 +95,62 @@ func process_image():
     else:
         median_color = colors_vector[(color_count - 1) / 2]
 
-    image_info[KEY_MEDIAN_COLOR] = str(median_color.to_html())
-    image_info[KEY_MEAN_COLOR] = str(Color8(t_r/color_count, t_g/color_count, t_b/color_count).to_html())
-
     var t_c: Color = Color.BLACK
     for c in color_dict:
         t_c += c
 
-    image_info[KEY_UNIQUE_MEAN_COLOR] = str(Color(t_c/color_dict.keys().size()).to_html())
+    var unique_mean_color: Color = Color(t_c/color_dict.keys().size())
+    var mean_color: Color = Color8(t_r/color_count, t_g/color_count, t_b/color_count)
+
+    #
+    # SET DATA
+    image_info[KEY_WIDTH]  = str(wid)
+    image_info[KEY_HEIGHT] = str(hei)
+
+    image_info[KEY_TOTAL_COLOR_QUANTITY] = str(color_count)
+    image_info[KEY_UNIQUE_COLOR_QUANTITY] = str(unique_count)
+    image_info[KEY_UNIQUE_TO_TOTAL_PCT] = str(ratio, "%")
+
+    image_info[KEY_TOP_1_COLOR] = str(color_dict.find_key(quantities[-1]).to_html())
+    image_info[KEY_TOP_2_COLOR] = str(color_dict.find_key(quantities[-2]).to_html())
+    image_info[KEY_TOP_3_COLOR] = str(color_dict.find_key(quantities[-3]).to_html())
+
+    image_info[KEY_BOTTOM_1_COLOR] = str(color_dict.find_key(quantities[0]).to_html())
+    image_info[KEY_BOTTOM_2_COLOR] = str(color_dict.find_key(quantities[1]).to_html())
+    image_info[KEY_BOTTOM_3_COLOR] = str(color_dict.find_key(quantities[2]).to_html())
+
+    image_info[KEY_UNIQUE_MEAN_COLOR] = str(unique_mean_color.to_html())
+    image_info[KEY_MEDIAN_COLOR] = str(median_color.to_html())
+    image_info[KEY_MEAN_COLOR] = str(mean_color.to_html())
+
     image_process_finished.emit(image_info)
+    if settings.get_value(SettingsWindow.KEY_SECTION, SettingsWindow.KEY_SORT_OPTION) == SettingsWindow.SortOption.RANDOM:
+        re_sort_button.show()
+
+
+func sort_colors():
+    var sort_method: Callable
+    match settings.get_value(SettingsWindow.KEY_SECTION, SettingsWindow.KEY_SORT_OPTION):
+        SettingsWindow.SortOption.ALPHA             : sort_method = sort_alpha
+        SettingsWindow.SortOption.RED               : sort_method = sort_red
+        SettingsWindow.SortOption.GREEN             : sort_method = sort_green
+        SettingsWindow.SortOption.RGB               : sort_method = sort_rgb
+        SettingsWindow.SortOption.BLUE              : sort_method = sort_blue
+        SettingsWindow.SortOption.HSV_HUE           : sort_method = sort_hsv_hue
+        SettingsWindow.SortOption.HSV_SATURATION    : sort_method = sort_hsv_saturation
+        SettingsWindow.SortOption.HSV_VALUE         : sort_method = sort_hsv_value
+        SettingsWindow.SortOption.HSV               : sort_method = sort_hsv
+        SettingsWindow.SortOption.HSL_HUE           : sort_method = sort_hsl_hue
+        SettingsWindow.SortOption.HSL_SATURATION    : sort_method = sort_hsl_saturation
+        SettingsWindow.SortOption.HSL_LIGHTNESS     : sort_method = sort_hsl_lightness
+        SettingsWindow.SortOption.HSL               : sort_method = sort_hsl
+        SettingsWindow.SortOption.LUMINANCE         : sort_method = sort_luminance
+        SettingsWindow.SortOption.HEX               : sort_method = sort_hex
+        SettingsWindow.SortOption.HEX64             : sort_method = sort_hex64
+        SettingsWindow.SortOption.RANDOM            : sort_method = sort_random
+
+    assert(sort_method != null)
+    colors_vector.sort_custom(sort_method)
 
 
 func display_output_image():
@@ -132,9 +166,28 @@ func display_output_image():
     var txtr = ImageTexture.create_from_image(output_image)
     output_texture.texture = txtr
 
-    var order = settings.get_value("Config", SettingsWindow.KEY_SORT_ORDER)
+    var order = settings.get_value(SettingsWindow.KEY_SECTION, SettingsWindow.KEY_SORT_ORDER)
     output_texture.flip_v = bool(order)
 
+
+
+func _on_settings_window_settings_changed(setting: StringName, new_value: Variant) -> void:
+    if output_image == null:
+        return
+
+    match setting:
+        SettingsWindow.KEY_ROUND_VALUES:
+            start_processing_button.disabled = false
+            start_processing_button.text = "REPROCESS"
+
+        SettingsWindow.KEY_SORT_ORDER:
+            output_texture.flip_v = bool(new_value)
+
+        SettingsWindow.KEY_SORT_OPTION:
+            sort_colors()
+            display_output_image()
+            if new_value != SettingsWindow.SortOption.RANDOM:
+                re_sort_button.hide()
 
 
 func _on_img_selection_button_pressed() -> void:
@@ -151,6 +204,7 @@ func _on_file_dialog_file_selected(path: String) -> void:
     input_texture.texture = texture
     img_select_button.disabled = false
     start_processing_button.disabled = false
+    re_sort_button.hide()
 
 
 func _on_file_dialog_canceled() -> void:
@@ -163,18 +217,58 @@ func _on_start_processing_pressed() -> void:
     process_image()
 
 
-func sort_desc(a: Color, b: Color):
+func _on_re_sort_pressed() -> void:
+    sort_colors()
+    display_output_image()
+
+
+func sort_luminance(a: Color, b: Color):
     return a.get_luminance() > b.get_luminance()
 
+func sort_alpha(a: Color, b: Color):
+    return a.a > b.a
 
-func _on_settings_window_settings_changed(setting: StringName, new_value: Variant) -> void:
-    if output_image == null:
-        return
+func sort_red(a: Color, b: Color):
+    return a.r > b.r
 
-    match setting:
-        SettingsWindow.KEY_ROUND_VALUES:
-            start_processing_button.disabled = false
-            start_processing_button.text = "REPROCESS"
+func sort_green(a: Color, b: Color):
+    return a.g > b.g
 
-        SettingsWindow.KEY_SORT_ORDER:
-            output_texture.flip_v = bool(new_value)
+func sort_rgb(a: Color, b: Color):
+    return a.r > b.r && a.g > b.g && a.b > b.b
+
+func sort_blue(a: Color, b: Color):
+    return a.b > b.b
+
+func sort_hsv_hue(a: Color, b: Color):
+    return a.h > b.h
+
+func sort_hsv_saturation(a: Color, b: Color):
+    return a.s > b.s
+
+func sort_hsv(a: Color, b: Color):
+    return a.h > b.h && a.s > b.s && a.v > b.v
+
+func sort_hsv_value(a: Color, b: Color):
+    return a.v > b.v
+
+func sort_hsl_hue(a: Color, b: Color):
+    return a.ok_hsl_h > b.ok_hsl_h
+
+func sort_hsl_saturation(a: Color, b: Color):
+    return a.ok_hsl_s > b.ok_hsl_s
+
+func sort_hsl_lightness(a: Color, b: Color):
+    return a.ok_hsl_l > b.ok_hsl_l
+
+func sort_hsl(a: Color, b: Color):
+    return a.ok_hsl_h > b.ok_hsl_h && a.ok_hsl_s > b.ok_hsl_s && a.ok_hsl_l > b.ok_hsl_l
+
+func sort_hex(a: Color, b: Color):
+    return a.to_rgba32() > b.to_rgba32()
+
+func sort_hex64(a: Color, b: Color):
+    return a.to_rgba64() > b.to_rgba64()
+
+func sort_random(_a: Color, _b: Color):
+    return randi() % 2 > 0
