@@ -27,8 +27,11 @@ var start_processing_button: Button
 var img_select_button: Button
 var file_dialog: FileDialog
 
-var input_image: Image = null
+var color_dict: Dictionary[Color, int]
 var colors_vector: Array[Color]
+var key_colors: Array[Color]
+
+var input_image: Image = null
 var output_image: Image = null
 var image_info: Dictionary[StringName, String]
 
@@ -45,7 +48,6 @@ func _ready() -> void:
 
 func process_image():
     colors_vector.clear()
-
     var wid = input_image.get_width()
     var hei = input_image.get_height()
 
@@ -60,13 +62,9 @@ func process_image():
                 c.b8 = snappedi(c.b8, 5)
             colors_vector.append(c)
 
-    sort_colors()
-    display_output_image()
-
     #
     # GET DATA
     var color_count = colors_vector.size()
-    var color_dict: Dictionary[Color, int]
     var t_r: int = 0
     var t_g: int = 0
     var t_b: int = 0
@@ -80,6 +78,10 @@ func process_image():
             color_dict[c] += 1
             continue
         color_dict[c] = 1
+
+    key_colors = color_dict.keys()
+    sort_colors()
+    display_output_image()
 
     var unique_count = color_dict.keys().size()
     var ratio = (unique_count*100) / color_count
@@ -150,7 +152,7 @@ func sort_colors():
         SettingsWindow.SortOption.RANDOM            : sort_method = sort_random
 
     assert(sort_method != null)
-    colors_vector.sort_custom(sort_method)
+    key_colors.sort_custom(sort_method)
 
 
 func display_output_image():
@@ -159,9 +161,11 @@ func display_output_image():
     var hei = input_image.get_height()
     output_image = Image.create_empty(wid, hei, false, input_image.get_format())
 
-    for y in hei as int:
-        for x in wid as int:
-            output_image.set_pixel(x, y, colors_vector.get((wid * y) + x))
+    # If it's random then the colors won't be orderly.
+    if settings.get_value(SettingsWindow.KEY_SECTION, SettingsWindow.KEY_SORT_OPTION) == SettingsWindow.SortOption.RANDOM:
+        _set_pixels_using_colors_vector(wid, hei)
+    else:
+        _set_pixels_using_color_dict(wid, hei)
 
     var txtr = ImageTexture.create_from_image(output_image)
     output_texture.texture = txtr
@@ -169,6 +173,27 @@ func display_output_image():
     var order = settings.get_value(SettingsWindow.KEY_SECTION, SettingsWindow.KEY_SORT_ORDER)
     output_texture.flip_v = bool(order)
 
+
+
+func _set_pixels_using_colors_vector(wid: int, hei: int):
+    for y in hei as int:
+        for x in wid as int:
+            output_image.set_pixel(x, y, colors_vector.get((wid * y) + x))
+
+func _set_pixels_using_color_dict(wid: int, hei: int):
+    var color_id := 0
+    var counter := 0
+    var quantity: int = color_dict.get(key_colors[color_id])
+
+    for y in hei as int:
+        for x in wid as int:
+            if counter == quantity:
+                color_id += 1
+                counter = 0
+                quantity = color_dict.get(key_colors[color_id])
+
+            output_image.set_pixel(x, y, key_colors[color_id])
+            counter += 1
 
 
 func _on_settings_window_settings_changed(setting: StringName, new_value: Variant) -> void:
