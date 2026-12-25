@@ -145,3 +145,14 @@ func _on_language_options_item_selected(index: int) -> void:
 func _on_theme_options_item_selected(index: int) -> void:
     settings.set_value(KEY_SECTION, KEY_THEME, index)
     settings_changed.emit(KEY_THEME, index)
+
+
+func _on_window_input(ev: InputEvent) -> void:
+    if not (ev is InputEventKey):
+        return
+
+    var event: InputEventKey = ev
+    if not event.is_released() or not event.is_action("ui_close_dialog"):
+        return
+
+    hide()

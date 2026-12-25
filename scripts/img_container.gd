@@ -48,6 +48,8 @@ func _ready() -> void:
 
 func process_image():
     colors_vector.clear()
+    color_dict.clear()
+    key_colors.clear()
     var wid = input_image.get_width()
     var hei = input_image.get_height()
 
@@ -83,8 +85,8 @@ func process_image():
     sort_colors()
     display_output_image()
 
-    var unique_count = color_dict.keys().size()
-    var ratio = (unique_count*100) / color_count
+    var unique_count = key_colors.size()
+    var ratio = (unique_count as float * 100.0) / color_count as float
 
     var quantities = color_dict.values()
     quantities.sort()
@@ -101,7 +103,7 @@ func process_image():
     for c in color_dict:
         t_c += c
 
-    var unique_mean_color: Color = Color(t_c/color_dict.keys().size())
+    var unique_mean_color: Color = Color(t_c/unique_count)
     var mean_color: Color = Color8(t_r/color_count, t_g/color_count, t_b/color_count)
 
     #
@@ -111,7 +113,7 @@ func process_image():
 
     image_info[KEY_TOTAL_COLOR_QUANTITY] = str(color_count)
     image_info[KEY_UNIQUE_COLOR_QUANTITY] = str(unique_count)
-    image_info[KEY_UNIQUE_TO_TOTAL_PCT] = str(ratio, "%")
+    image_info[KEY_UNIQUE_TO_TOTAL_PCT] = "%.2f%%" % ratio
 
     image_info[KEY_TOP_1_COLOR] = str(color_dict.find_key(quantities[-1]).to_html())
     image_info[KEY_TOP_2_COLOR] = str(color_dict.find_key(quantities[-2]).to_html())
@@ -152,7 +154,10 @@ func sort_colors():
         SettingsWindow.SortOption.RANDOM            : sort_method = sort_random
 
     assert(sort_method != null)
-    key_colors.sort_custom(sort_method)
+    if settings.get_value(SettingsWindow.KEY_SECTION, SettingsWindow.KEY_SORT_OPTION) == SettingsWindow.SortOption.RANDOM:
+        colors_vector.sort_custom(sort_random)
+    else:
+        key_colors.sort_custom(sort_method)
 
 
 func display_output_image():

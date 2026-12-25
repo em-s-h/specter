@@ -91,6 +91,7 @@ layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 6
 
+[connection signal="window_input" from="." to="." method="_on_window_input"]
 [connection signal="toggled" from="PanelContainer/HBoxContainer/VBoxContainer2/RoundColorValues" to="." method="_on_round_color_values_toggled"]
 [connection signal="item_selected" from="PanelContainer/HBoxContainer/VBoxContainer2/SortingOrderOptions" to="." method="_on_sorting_order_options_item_selected"]
 [connection signal="item_selected" from="PanelContainer/HBoxContainer/VBoxContainer2/SortingOptions" to="." method="_on_sorting_options_item_selected"]
