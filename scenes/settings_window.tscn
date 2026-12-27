@@ -21,75 +21,81 @@ theme_type_variation = &"SettingsPanel"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1125835576]
 layout_mode = 2
+theme_override_constants/separation = 15
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1094450804]
 layout_mode = 2
-size_flags_horizontal = 2
+size_flags_horizontal = 3
 
 [node name="Label1" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1092790888]
 layout_mode = 2
-size_flags_horizontal = 0
 size_flags_vertical = 6
+tooltip_text = "DESCRIPTION_ROUND_COLORS"
+mouse_filter = 1
 text = "ROUND_COLORS"
-horizontal_alignment = 1
 
 [node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=361376055]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 6
 text = "SORT_ORDER"
-horizontal_alignment = 1
 
 [node name="Label3" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1622379370]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 6
 text = "SORT_COLORS_BY"
-horizontal_alignment = 1
 
 [node name="Label4" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=933785634]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 6
 text = "LANGUAGE"
-horizontal_alignment = 1
 
 [node name="Label5" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=409027366]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 6
 text = "THEME"
-horizontal_alignment = 1
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1158257324]
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 10
 
 [node name="RoundColorValues" type="CheckButton" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1668742305]
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 6
+tooltip_text = "DESCRIPTION_ROUND_COLORS"
 flat = true
 
 [node name="SortingOrderOptions" type="OptionButton" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=859281473]
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 6
+alignment = 2
+fit_to_longest_item = false
 
 [node name="SortingOptions" type="OptionButton" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1396723209]
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 6
+alignment = 2
+fit_to_longest_item = false
 
 [node name="LanguageOptions" type="OptionButton" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=117619006]
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 6
+alignment = 2
+fit_to_longest_item = false
 
 [node name="ThemeOptions" type="OptionButton" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=2060563093]
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 6
+alignment = 2
+fit_to_longest_item = false
 
 [connection signal="window_input" from="." to="." method="_on_window_input"]
 [connection signal="toggled" from="PanelContainer/HBoxContainer/VBoxContainer2/RoundColorValues" to="." method="_on_round_color_values_toggled"]

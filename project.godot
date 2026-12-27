@@ -35,6 +35,10 @@ window/per_pixel_transparency/allowed=true
 
 theme/custom="uid://14ncr6rvfpwb"
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://translations/specter.EN_US.translation", "res://translations/specter.PT_BR.translation")
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

@@ -1,0 +1,61 @@
+KEY,PT_BR,EN_US
+IMG_SELECT,Selecione uma imagem,Select an image
+PROCESS,Processar,Process
+TYPE,Tipo,Type
+WIDTH,Largura,Width
+HEIGHT,Altura,Height
+TOTAL_COLOR_QUANTITY,Quantidade total de cores,Total quantity of colors
+UNIQUE_COLOR_QUANTITY,Quantidade de cores únicas,Quantity of unique colors
+UNIQUE_COLOR_PERCENTAGE,Porcentagem de cores únicas,Percentage of unique colors
+TOP_3_COLORS,Cores mais frequentes,Most frequent colors
+BOTTOM_3_COLORS,Cores menos frequentes,Least frequent colors
+MEDIAN_MEAN,"Cores mediana, média e média única","Median, mean and unique mean colors"
+SORT_AGAIN,Arranjar novamente,Sort again
+REPROCESS,Reprocessar,Reprocess
+SETTINGS,Configurações,Settings
+ROUND_COLORS,Arredondar cores,Round color values
+SORT_ORDER,Ordem do arranjo,Sort order
+SORT_COLORS_BY,Ordenar cores por,Sort colors by
+LANGUAGE,Idioma,Language
+THEME,Tema,Theme
+LIGHT,Claro,Light
+DARK,Escuro,Dark
+DESCENDING,Descendente,Descending
+ASCENDING,Ascendente,Ascending
+ALPHA,Alfa,Alpha
+RED,Vermelho,Red
+GREEN,Verde,Green
+BLUE,Azul,Blue
+RGB,RGB,RGB
+HSV_HUE,Matiz (HSV),Hue (HSV)
+HSV_SATURATION,Saturação (HSV),Saturation (HSV)
+HSV_VALUE,Valor (HSV),Value (HSV)
+HSV,HSV,HSV
+HSL_HUE,Matiz (HSL),Hue (HSL)
+HSL_SATURATION,Saturação (HSL),Saturation (HSL)
+HSL_LIGHTNESS,Luminosidade (HSL),Lightness (HSL)
+HSL,HSL,HSL
+LUMINANCE,Luminância,Luminance
+HEX,Hexadecimal,Hexadecimal
+HEX64,Hexadecimal (64 bits),Hexadecimal (64 bits)
+RANDOM,Aleatório,Random
+DESCRIPTION_ALPHA,Utilizar apenas o canal alfa da cor.,Use only this color’s alfa channel.
+DESCRIPTION_RED,Utilizar apenas o canal vermelho da cor.,Use only this color’s red channel.
+DESCRIPTION_GREEN,Utilizar apenas o canal verde da cor.,Use only this color’s green channel.
+DESCRIPTION_BLUE,Utilizar apenas o canal azul da cor.,Use only this color’s blue channel.
+DESCRIPTION_RGB,"Utilizar os canais vermelho, verde e azul da cor.","Use this color’s red, green and blue channels."
+DESCRIPTION_HSV_HUE,Utilizar a matiz da cor de acordo com o sistema HSV.,Use this color’s hue based on the HSV system.
+DESCRIPTION_HSV_SATURATION,Utilizar a saturação da cor de acordo com o sistema HSV.,Use this color’s saturation based on the HSV system.
+DESCRIPTION_HSV_VALUE,Utilizar o valor da cor de acordo com o sistema HSV.,Use this color’s value based on the HSV system.
+DESCRIPTION_HSV,"Utilizar a matiz, saturação e o valor da cor de acordo com o sistema HSV.",Use all of the elements of the HSV system.
+DESCRIPTION_HSL_HUE,Utilizar a matiz da cor de acordo com o sistema HSL.,Use this color’s hue based on the HSL system.
+DESCRIPTION_HSL_SATURATION,Utilizar a saturação da cor de acordo com o sistema HSL.,Use this color’s saturation based on the HSL system.
+DESCRIPTION_HSL_LIGHTNESS,Utilizar a luminosidade da cor de acordo com o sistema HSL.,Use this color’s value based on the HSL system.
+DESCRIPTION_HSL,"Utilizar a matiz, saturação e luminosidade da cor de acordo com o sistema HSL.",Use all of the elements of the HSL system.
+DESCRIPTION_LUMINANCE,Utilizar a intesidade luminosa da cor.,Use this color’s luminous intensity.
+DESCRIPTION_HEX,Utilizar o número decimal obtido a partir do número hexadecimal da cor.,Use the decimal number obtained from this color’s hexadecimal representation.
+DESCRIPTION_HEX64,Utilizar o número decimal obtido a partir do número hexadecimal da cor.,Use the decimal number obtained from this color’s hexadecimal representation.
+DESCRIPTION_RANDOM,Ordem aleatória.,Random order.
+CLICK_TO_COPY,Clique para copiar o código hex desta cor,Click to copy this color’s hex code
+COPIED,Copiado!,Copied!
+DESCRIPTION_ROUND_COLORS,Arredondar os valores dos canais RGB.,Round the values of the RGB channels.

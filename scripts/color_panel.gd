@@ -16,10 +16,20 @@ func _ready():
         color_rect.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         color_rect.size_flags_vertical = Control.SIZE_SHRINK_CENTER + Control.SIZE_EXPAND
         color_rect.tooltip_text = "CLICK_TO_COPY"
+
         $VBoxContainer/Colors.add_child(color_rect)
         color_rect.resized.connect(make_square.bind(color_rect))
         color_rect.gui_input.connect(copy_to_clipboard.bind(color_rect))
         color_rect.mouse_exited.connect(reset_tooltip.bind(color_rect))
+
+    for c: Color in color_array:
+        var hex_label = Label.new()
+        hex_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        hex_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER + Control.SIZE_EXPAND
+        hex_label.text = "#" + c.to_html()
+        hex_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        $VBoxContainer/Colors.add_child(hex_label)
+
 
 
 func copy_to_clipboard(ev: InputEvent, rect: ColorRect):

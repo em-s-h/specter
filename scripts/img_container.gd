@@ -216,7 +216,9 @@ func _on_settings_window_settings_changed(setting: StringName, new_value: Varian
         SettingsWindow.KEY_SORT_OPTION:
             sort_colors()
             display_output_image()
-            if new_value != SettingsWindow.SortOption.RANDOM:
+            if new_value == SettingsWindow.SortOption.RANDOM:
+                re_sort_button.show()
+            else:
                 re_sort_button.hide()
 
 

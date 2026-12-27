@@ -21,10 +21,14 @@ theme_type_variation = &"MainPanel"
 script = ExtResource("2_tipki")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=65969843]
+custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_scale = Vector2(0.975, 0.975)
+offset_transform_scale = Vector2(0.97, 0.97)
 offset_transform_visual_only = false
+theme_override_constants/scrollbar_h_separation = 5
+theme_override_constants/scrollbar_v_separation = 5
+vertical_scroll_mode = 4
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=7589715]
 layout_mode = 2
@@ -116,18 +120,21 @@ custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/separation = 25
+theme_override_constants/separation = 20
 script = ExtResource("2_0wfyh")
 TextInfoScene = ExtResource("3_sugp2")
 ColorPanelScene = ExtResource("4_jyhfs")
 
 [node name="TextContainer" type="PanelContainer" parent="ScrollContainer/VBoxContainer/InfoContainer" unique_id=1689291121]
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 0
+size_flags_vertical = 0
 theme_type_variation = &"TextContainer"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/VBoxContainer/InfoContainer/TextContainer" unique_id=939575429]
 layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 30
 
 [node name="ColorContainer" type="VBoxContainer" parent="ScrollContainer/VBoxContainer/InfoContainer" unique_id=1185252593]
 layout_mode = 2

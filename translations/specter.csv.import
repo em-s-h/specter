@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://7ohjl8jawsn1"
+
+[deps]
+
+files=["res://translations/specter.PT_BR.translation", "res://translations/specter.EN_US.translation"]
+
+source_file="res://translations/specter.csv"
+dest_files=["res://translations/specter.PT_BR.translation", "res://translations/specter.EN_US.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

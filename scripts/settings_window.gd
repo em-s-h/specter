@@ -83,6 +83,7 @@ func _ready():
 
     load_settings()
     apply_settings_to_ui()
+    apply_lang_settings()
 
 
 func save_settings():
@@ -115,6 +116,14 @@ func apply_settings_to_ui():
     theme_options.selected              = settings.get_value(KEY_SECTION, KEY_THEME) as int
 
 
+func apply_lang_settings():
+    var language = settings.get_value(KEY_SECTION, KEY_LANGUAGE)
+    if language == Language.PT_BR:
+       TranslationServer.set_locale("PT_BR")
+    else:
+       TranslationServer.set_locale("EN_US")
+
+
 
 func _on_settings_button_pressed() -> void:
     visible = !visible
@@ -140,6 +149,7 @@ func _on_sorting_options_item_selected(index: int) -> void:
 func _on_language_options_item_selected(index: int) -> void:
     settings.set_value(KEY_SECTION, KEY_LANGUAGE, index)
     settings_changed.emit(KEY_LANGUAGE, index)
+    apply_lang_settings()
 
 
 func _on_theme_options_item_selected(index: int) -> void:
