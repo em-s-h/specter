@@ -12,6 +12,7 @@ config_version=5
 
 config/name="specter"
 config/description="Image color spectrum viewer."
+config/version="1.0.0"
 run/main_scene="uid://ppxtdonql7m1"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/show_image=false

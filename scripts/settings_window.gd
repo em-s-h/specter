@@ -23,6 +23,7 @@ enum AppTheme {
 }
 
 enum Language {
+    SYSTEM,
     PT_BR,
     EN_US,
 }
@@ -118,10 +119,19 @@ func apply_settings_to_ui():
 
 func apply_lang_settings():
     var language = settings.get_value(KEY_SECTION, KEY_LANGUAGE)
-    if language == Language.PT_BR:
-       TranslationServer.set_locale("PT_BR")
-    else:
-       TranslationServer.set_locale("EN_US")
+    if language == Language.SYSTEM:
+        if OS.get_preferred_locales()[0] == "pt":
+            language = Language.PT_BR
+        else:
+            language = Language.EN_US
+
+    match language:
+        Language.PT_BR:
+            TranslationServer.set_locale("PT_BR")
+        Language.EN_US:
+            TranslationServer.set_locale("EN_US")
+        _:
+            TranslationServer.set_locale("EN_US")
 
 
 

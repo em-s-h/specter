@@ -53,6 +53,7 @@ size_flags_vertical = 6
 text = "LANGUAGE"
 
 [node name="Label5" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=409027366]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 6
@@ -91,6 +92,7 @@ alignment = 2
 fit_to_longest_item = false
 
 [node name="ThemeOptions" type="OptionButton" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=2060563093]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 6

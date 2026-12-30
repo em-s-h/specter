@@ -148,6 +148,7 @@ layout_mode = 2
 [node name="SettingsWindow" parent="." unique_id=1060105899 instance=ExtResource("7_o6xl0")]
 visible = false
 
+[connection signal="image_process_finished" from="ScrollContainer/VBoxContainer/ImgContainer" to="." method="_on_img_container_image_process_finished"]
 [connection signal="image_process_finished" from="ScrollContainer/VBoxContainer/ImgContainer" to="ScrollContainer/VBoxContainer/InfoContainer" method="_on_img_container_image_process_finished"]
 [connection signal="pressed" from="ScrollContainer/VBoxContainer/HBoxContainer/ImgSelectionButton" to="ScrollContainer/VBoxContainer/ImgContainer" method="_on_img_selection_button_pressed"]
 [connection signal="canceled" from="ScrollContainer/VBoxContainer/HBoxContainer/ImgSelectionButton/FileDialog" to="ScrollContainer/VBoxContainer/ImgContainer" method="_on_file_dialog_canceled"]
