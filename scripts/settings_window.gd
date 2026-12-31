@@ -119,19 +119,19 @@ func apply_settings_to_ui():
 
 func apply_lang_settings():
     var language = settings.get_value(KEY_SECTION, KEY_LANGUAGE)
+    var pref = OS.get_preferred_locales()[0]
     if language == Language.SYSTEM:
-        if OS.get_preferred_locales()[0] == "pt":
-            language = Language.PT_BR
-        else:
-            language = Language.EN_US
+        for k in Language.keys():
+            if pref in str(k).to_lower():
+                language = k
+                break
 
-    match language:
-        Language.PT_BR:
-            TranslationServer.set_locale("PT_BR")
-        Language.EN_US:
-            TranslationServer.set_locale("EN_US")
-        _:
-            TranslationServer.set_locale("EN_US")
+    if language == Language.SYSTEM:
+        prints("Language '%s' not available, switching to default." % pref)
+        language = Language.EN_US
+
+    var lang = str(Language.find_key(language))
+    TranslationServer.set_locale(lang)
 
 
 
